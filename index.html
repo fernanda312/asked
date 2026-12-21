@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asked Arquitetura + Design</title><meta name="description" content="Arquitetura para Moçambique. Habitação, interiores, ensino superior, cívico e comercial.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.logo{letter-spacing:.45em;font-weight:600}.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 5vw;z-index:50;color:#fff;mix-blend-mode:difference}
+.menuBtn{background:#222;color:#fff;border:0;border-radius:8px;padding:9px 14px;display:flex;gap:14px;align-items:center}.menuBtn i{display:block;width:26px;height:1px;background:#fff;box-shadow:0 7px #fff}
+.overlay{position:fixed;inset:0;background:#111;color:#fff;z-index:60;padding:90px 6vw;display:none}.overlay.open{display:block}.overlay a{display:block;font-size:clamp(30px,6vw,58px);padding:8px 0}.overlay .x{position:absolute;top:24px;right:5vw;background:none;border:1px solid #fff;color:#fff;border-radius:50%;width:48px;height:48px;font-size:20px}
+.hero{min-height:100svh;position:relative;color:#fff;display:flex;align-items:flex-end;padding:0 5vw 7vh;background:#000}.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+.hero .in{position:relative;z-index:2}.hero h1{font-size:clamp(44px,8vw,104px);font-weight:400;line-height:1.02;max-width:800px}
+.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.pill{border-radius:999px;padding:34px 30px;border:1px solid #fff;display:inline-block}.pill.solid{background:#fff;color:#111}.explore{position:absolute;right:5vw;bottom:38vh;z-index:2;display:flex;gap:12px;align-items:center}.explore span{border:1px solid #fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.focus{display:grid;grid-template-columns:1fr 1fr;min-height:88svh}.focus:nth-child(even) .ph{order:2}.focus .ph{position:relative;min-height:60svh}.focus .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.focus .tx{padding:10vh 6vw;display:flex;flex-direction:column;justify-content:center}.num{color:#888}.focus h2{font-size:clamp(38px,5.5vw,72px);font-weight:400;margin:14px 0}.focus p{font-size:clamp(20px,2.6vw,32px);line-height:1.25;color:#333;max-width:520px}
+.plus{margin-top:36px;width:58px;height:58px;border-radius:50%;border:1px solid #111;background:#fff;font-size:26px}
+.processo{padding:14vh 6vw;background:#f4f2ee}.processo h2{font-size:clamp(30px,4.6vw,58px);font-weight:400;line-height:1.15;max-width:1000px}.processo h3{font-size:clamp(24px,3vw,38px);font-weight:400;margin:44px 0 18px}.processo p{font-size:19px;line-height:1.65;max-width:820px;color:#333}
+.sec{padding:11vh 6vw}.sec h2{font-size:clamp(34px,5vw,64px);font-weight:400;margin-bottom:12px}.cats{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 40px}.cats button{border:1px solid #111;background:#fff;border-radius:999px;padding:10px 18px}.cats button.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px}.card img{width:100%;aspect-ratio:3/2;object-fit:cover}.card h3{font-size:21px;font-weight:500;margin:16px 0 6px}.card p{color:#666}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.news img{width:100%;aspect-ratio:1;object-fit:cover}
+.contacto{background:#111;color:#fff;padding:12vh 6vw}.contacto h2{font-size:clamp(34px,5vw,64px);font-weight:400}.forms{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px}
+form label{display:block;margin:18px 0 6px;color:#bbb}form input,form select,form textarea{width:100%;padding:15px;border:1px solid #444;background:#1b1b1b;color:#fff;border-radius:6px}
+form button{margin-top:24px;background:#fff;color:#111;border:0;border-radius:999px;padding:16px 30px}.ok{color:#9fe8b1;margin-top:14px;display:none}
+footer{background:#262626;color:#eee;padding:70px 6vw 34px}.fnav{display:flex;gap:30px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #555;padding-bottom:44px}.fnav .logo{margin-left:auto}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:48px 0}.offices p{line-height:1.7;color:#ddd}.copy{border-top:1px solid #555;padding-top:24px;display:flex;justify-content:space-between;color:#aaa;flex-wrap:wrap;gap:12px}
+.chatBtn{position:fixed;right:18px;bottom:18px;z-index:55;background:#111;color:#fff;border:1px solid #fff;border-radius:999px;padding:14px 22px}
+.chat{position:fixed;right:18px;bottom:78px;width:min(360px,calc(100vw - 36px));background:#fff;color:#111;border-radius:16px;box-shadow:0 20px 60px #0006;z-index:56;display:none;overflow:hidden}.chat.open{display:block}.chat header{background:#111;color:#fff;padding:16px}.chat .msgs{height:240px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}.chat .m{background:#f0f0f0;border-radius:12px;padding:10px;max-width:85%}.chat .m.me{align-self:flex-end;background:#111;color:#fff}.chat form{display:flex;padding:10px;gap:8px}.chat input{flex:1;padding:12px;border:1px solid #ccc;border-radius:999px}.chat form button{margin:0;padding:12px 18px}
+.modal{position:fixed;inset:0;background:#000c;z-index:70;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal .box{background:#fff;max-width:760px;width:100%;max-height:90svh;overflow:auto}.modal img{width:100%;aspect-ratio:16/10;object-fit:cover}.modal .tx{padding:28px}.modal .x{float:right;background:none;border:0;font-size:28px}
+@media(max-width:760px){.focus,.forms,.offices{grid-template-columns:1fr}.focus:nth-child(even) .ph{order:0}.grid,.news{grid-template-columns:1fr}.explore{display:none}.pill{padding:24px}.fnav .logo{margin-left:0}}
+</style></head><body>
+<header class="top"><a class="logo" href="#" data-k="logo">ASKED</a><button class="menuBtn" id="openMenu">Menu <i></i></button></header>
+<nav class="overlay" id="overlay"><button class="x" id="closeMenu">×</button>
+<a href="#foco">O Nosso Foco</a><a href="#projetos">Portefólio</a><a href="#novidades">Últimas Novidades</a><a href="#sobre">Sobre</a><a href="#sobre">Cultura</a><a href="#contacto">Carreiras</a><a href="#contacto">Contacto</a></nav>
+
+<section class="hero"><img class="bg" data-img="hero" src="assets/hero-arquitetura.jpg" alt="Edifício moderno">
+<div class="explore">Role para explorar <span>↓</span></div>
+<div class="in"><h1 data-k="heroTitulo">Arquitetura para Moçambique</h1>
+<div class="btns"><a class="pill solid" href="#contacto">Solicitar um projeto</a><a class="pill" href="#contacto">Assistência</a></div></div></section>
+
+<main id="foco"></main>
+
+<section class="processo" id="sobre"><h2 data-k="processoTitulo">Processo claro. Resultados criativos. Centrado nas pessoas. Sempre curiosos.</h2>
+<h3 data-k="processoSub">Ouvir. Planear. Analisar. Moldar.</h3>
+<p data-k="processoTexto">Na Asked Arquitetura, projetamos com as pessoas no centro e propósito em cada decisão. Acreditamos que a boa arquitetura começa por ouvir, ouvir de verdade, as comunidades, estudantes, famílias e líderes que vão viver, aprender e crescer nos espaços que criamos. O nosso processo é aberto, honesto e profundamente colaborativo.</p>
+<p style="margin-top:22px" data-k="sobreTexto">A ASKED é um estúdio de arquitetura e design de interiores. Desenhamos habitação, espaços comerciais, edifícios públicos e escolas pensados para o clima e as pessoas de Moçambique. Trabalhamos em equipa, ouvimos as comunidades e valorizamos materiais locais, ventilação natural e soluções duráveis.</p></section>
+
+<section class="sec" id="projetos"><p>Uma seleção do nosso trabalho</p><h2>Todos os projetos</h2><div class="cats" id="cats"></div><div class="grid" id="grid"></div></section>
+
+<section class="sec" id="novidades" style="padding-top:0"><h2>Últimas novidades</h2><div class="news" id="news"></div></section>
+
+<section class="contacto" id="contacto"><h2>Contacto</h2><p data-k="contactos" style="margin-top:16px;line-height:1.8">Escritório principal: Av. Julius Nyerere, 1250, Moçambique · +258 84 123 4567<br>Beira: Av. Eduardo Mondlane, 480, Moçambique · +258 82 765 4321</p>
+<div class="forms">
+<form id="formProjeto"><h3>Solicitar um projeto</h3><p style="color:#bbb;margin-top:8px">Conte-nos sobre a sua ideia e respondemos em até 2 dias úteis.</p>
+<label>Nome</label><input name="nome" required><label>Telefone / WhatsApp</label><input name="telefone" required>
+<label>Tipo de projeto</label><select name="tipo"><option>Habitação</option><option>Interiores</option><option>Comercial</option><option>Cívico</option><option>Ensino</option></select>
+<label>Mensagem</label><textarea name="mensagem" rows="4" required></textarea>
+<button>Enviar pedido</button><p class="ok">Pedido guardado. Obrigado! Vamos responder em até 2 dias úteis.</p></form>
+<form id="formAssistencia"><h3>Assistência</h3><p style="color:#bbb;margin-top:8px">Já é nosso cliente? Peça apoio técnico, visitas à obra ou esclarecimentos.</p>
+<label>Nome</label><input name="nome" required><label>Telefone / WhatsApp</label><input name="telefone" required>
+<label>Mensagem</label><textarea name="mensagem" rows="4" required></textarea>
+<button>Pedir assistência</button><p class="ok">Pedido guardado. Obrigado!</p>
+<h3 style="margin-top:44px">Consulta paga</h3><p style="color:#bbb;margin-top:8px">Pague a consulta inicial por M-Pesa: <b id="consultaPreco">2.500 MT</b></p>
+<label>Número M-Pesa</label><input id="mpesaNum" placeholder="84 000 0000">
+<button type="button" id="pagarConsulta">Pagar consulta por M-Pesa</button><p class="ok" id="pagoMsg"></p></form>
+</div></section>
+
+<footer><div class="fnav"><b>O Nosso Foco +</b><a href="#projetos">Portefólio</a><a href="#novidades">Últimas Novidades</a><a href="#sobre">Sobre</a><a href="#sobre">Cultura</a><a href="#contacto">Carreiras</a><a href="#contacto">Contacto</a><span class="logo" data-k="logo">ASKED</span></div>
+<div class="offices"><div><h3>Escritório principal</h3><p data-k="escritorio1">Av. Julius Nyerere, 1250<br>Moçambique<br>+258 84 123 4567</p></div>
+<div><h3>Beira</h3><p data-k="escritorio2">Av. Eduardo Mondlane, 480<br>Beira, Moçambique<br>+258 82 765 4321</p></div></div>
+<div class="copy"><span>© 2026. Todos os direitos reservados.</span><a href="#">Voltar ao topo ↑</a></div></footer>
+
+<button class="chatBtn" id="chatBtn">Falar connosco</button>
+<div class="chat" id="chat"><header>ASKED Arquitetura</header><div class="msgs" id="msgs"><div class="m">Olá! Como podemos ajudar?</div></div>
+<form id="chatForm"><input id="chatInput" placeholder="Escreva a sua mensagem" required><button>Enviar</button></form></div>
+
+<div class="modal" id="modal"><div class="box"><img id="mImg" alt=""><div class="tx"><button class="x" id="mClose">×</button><h2 id="mTitulo"></h2><p id="mMeta" style="color:#666;margin:10px 0"></p><p id="mDesc"></p><p style="margin-top:22px"><a class="pill solid" style="background:#111;color:#fff" href="#contacto" id="mCta">Solicitar um projeto</a></p></div></div></div>
+
+<script>
+const DEF={textos:{},imagens:{},consulta:2500,whatsapp:"840000000",
+foco:[
+{t:"Habitação",s:"Residencial",p:"Habitação",img:"assets/08_The-Emery.jpg"},
+{t:"Interiores",s:"Design para o dia a dia",p:"Interiores",img:"assets/12_Block-52_Madison-by-Lennar.jpg"},
+{t:"Ensino Superior",s:"Arquitetura para a comunidade académica",p:"Ensino Superior",img:"assets/lpas_image-13.jpg"},
+{t:"Cívico",s:"Arquitetura ao serviço",p:"Cívico",img:"assets/16_316-Vernon.jpg"},
+{t:"Comercial",s:"Design para valor do negócio",p:"Comercial",img:"assets/20_UCDH_Folsom-MOB_FULLSIZE.jpg"}],
+projetos:[
+{t:"Centro Académico da Universidade Eduardo Mondlane",cat:"Ensino Superior",local:"Campus Principal",valor:"185.000.000 MT",img:"assets/05_LAS-POSITAS-COLLEGE-ACADEMIC-SUPPORT-375x234-c-default.jpg",d:"Edifício académico com salas, biblioteca e espaços de estudo pensados para a comunidade universitária."},
+{t:"Bairro Habitacional Social de Marracuene",cat:"Habitação",local:"Bairro Albasine, Marracuene",valor:"240.000.000 MT",img:"assets/08_The-Emery-375x249-c-default.jpg",d:"Habitação social com ruas, praças e casas evolutivas para famílias em crescimento."},
+{t:"Hospital Distrital da Matola",cat:"Cívico",local:"Machava, Matola",valor:"320.000.000 MT",img:"assets/20_UCDH_Folsom-MOB_FULLSIZE-375x250-c-default.jpg",d:"Unidade de saúde distrital com urgências, internamento e consultas externas."},
+{t:"Edifício Comercial Julius Nyerere",cat:"Comercial",local:"Sommerschield",valor:"95.000.000 MT",img:"assets/05_FREDERIC_Storefront-375x234-c-default.jpg",d:"Comércio no piso térreo e escritórios flexíveis nos pisos superiores."},
+{t:"Comando Provincial da Polícia de Inhambane",cat:"Cívico",local:"Bairro Balane, Inhambane",valor:"70.000.000 MT",img:"assets/02_CHP-Truckee-375x234-c-default.jpg",d:"Edifício institucional com atendimento ao público, gabinetes e parqueamento."},
+{t:"Condomínio Costa do Sol",cat:"Habitação",local:"Costa do Sol",valor:"150.000.000 MT",img:"assets/12_Block-52_Madison-by-Lennar-375x256-c-default.jpg",d:"Condomínio residencial com moradias, jardins e área comum junto ao mar."}],
+novidades:["assets/817986059_18448064140120770_8337615571414988691_n-500x500-c-default.jpg","assets/705860006_18427634425120770_8881473772530157572_n-500x500-c-default.jpg","assets/690281835_18426242710120770_3696790314565088558_n-500x500-c-default.jpg","assets/656239942_18419359891120770_8400189846813213265_n-500x500-c-default.jpg","assets/653667598_18417016015120770_3431999040994783478_n-500x500-c-default.jpg","assets/650368596_18416242555120770_3751658863105406351_n-500x625-c-default.jpg"]};
+let S;try{S=JSON.parse(localStorage.getItem("asked_site"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+document.querySelectorAll("[data-k]").forEach(el=>{if(S.textos[el.dataset.k])el.innerHTML=S.textos[el.dataset.k]});
+document.querySelectorAll("[data-img]").forEach(el=>{if(S.imagens[el.dataset.img])el.src=S.imagens[el.dataset.img]});
+document.getElementById("consultaPreco").textContent=Number(S.consulta).toLocaleString("pt-PT")+" MT";
+const foco=document.getElementById("foco");
+S.foco.forEach((f,i)=>{const s=document.createElement("section");s.className="focus";
+s.innerHTML=`<div class="ph"><img src="${f.img}" alt="${f.t}"></div><div class="tx"><span class="num">${i+1} / ${S.foco.length}</span><h2>${f.t}</h2><p>${f.s}</p><button class="plus" aria-label="Ver projetos de ${f.t}">+</button></div>`;
+s.querySelector(".plus").onclick=()=>{filtrar(f.t);document.getElementById("projetos").scrollIntoView({behavior:"smooth"})};foco.appendChild(s)});
+const cats=["Todos",...new Set(S.projetos.map(p=>p.cat))],catsEl=document.getElementById("cats"),grid=document.getElementById("grid");
+function filtrar(c){[...catsEl.children].forEach(b=>b.classList.toggle("on",b.textContent===c));
+grid.innerHTML="";S.projetos.filter(p=>c==="Todos"||p.cat===c).forEach(p=>{const d=document.createElement("article");d.className="card";
+d.innerHTML=`<img src="${p.img}" alt="${p.t}"><h3>${p.t}</h3><p>${p.local} · ${p.valor}</p>`;
+d.onclick=()=>{mImg.src=p.img;mTitulo.textContent=p.t;mMeta.textContent=p.cat+" · "+p.local+" · "+p.valor;mDesc.textContent=p.d||"";modal.classList.add("open")};grid.appendChild(d)})}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>filtrar(c);catsEl.appendChild(b)});filtrar("Todos");
+S.novidades.forEach(src=>{const i=document.createElement("img");i.src=src;i.alt="Novidade ASKED";news.appendChild(i)});
+openMenu.onclick=()=>overlay.classList.add("open");closeMenu.onclick=()=>overlay.classList.remove("open");
+overlay.querySelectorAll("a").forEach(a=>a.onclick=()=>overlay.classList.remove("open"));
+mClose.onclick=()=>modal.classList.remove("open");mCta.onclick=()=>modal.classList.remove("open");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open")};
+function guardarPedido(tipo,form){const d=Object.fromEntries(new FormData(form));
+const pedidos=JSON.parse(localStorage.getItem("asked_pedidos")||"[]");pedidos.unshift({tipo,...d,estado:"Novo",data:new Date().toLocaleString("pt-PT")});
+localStorage.setItem("asked_pedidos",JSON.stringify(pedidos));
+const clientes=JSON.parse(localStorage.getItem("asked_clientes")||"[]");
+if(!clientes.some(c=>c.telefone===d.telefone)){clientes.unshift({nome:d.nome,telefone:d.telefone});localStorage.setItem("asked_clientes",JSON.stringify(clientes))}
+form.querySelector(".ok").style.display="block";form.reset()}
+formProjeto.onsubmit=e=>{e.preventDefault();guardarPedido("Projeto",e.target)};
+formAssistencia.onsubmit=e=>{e.preventDefault();guardarPedido("Assistência",e.target)};
+pagarConsulta.onclick=async()=>{const num=mpesaNum.value.replace(/\D/g,"");pagoMsg.style.display="block";
+if(num.length<9){pagoMsg.textContent="Escreva o seu número M-Pesa completo.";return}
+pagoMsg.textContent="A enviar o pedido de pagamento para o seu telemóvel…";
+try{const r=await fetch("/api/checkout-stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:num,amount:S.consulta,description:"Consulta ASKED Arquitetura"})});
+const j=await r.json();pagoMsg.textContent=j.message||"Confirme o pagamento no seu telemóvel."}
+catch(e){pagoMsg.textContent="Pagamento ainda não ligado neste servidor. Fale connosco pelo formulário."}};
+chatBtn.onclick=()=>chat.classList.toggle("open");
+function renderChat(){const msgsChat=JSON.parse(localStorage.getItem("asked_chat")||"[]");
+msgs.innerHTML='<div class="m">Olá! Como podemos ajudar?</div>'+msgsChat.map(m=>`<div class="m ${m.de==="cliente"?"me":""}">${m.texto}</div>`).join("");msgs.scrollTop=msgs.scrollHeight}
+renderChat();
+chatForm.onsubmit=e=>{e.preventDefault();const msgsChat=JSON.parse(localStorage.getItem("asked_chat")||"[]");
+msgsChat.push({de:"cliente",texto:chatInput.value});localStorage.setItem("asked_chat",JSON.stringify(msgsChat));chatInput.value="";renderChat()};
+</script></body></html>

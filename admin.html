@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin ASKED</title>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f2ee;color:#111}header{background:#111;color:#fff;padding:20px 5vw;display:flex;justify-content:space-between;align-items:center}main{max-width:900px;margin:auto;padding:26px 5vw 80px}section{background:#fff;border-radius:14px;padding:24px;margin:20px 0}label{display:block;margin:16px 0 6px;font-weight:bold}input,textarea,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px}button{background:#111;color:#fff;border:0;border-radius:999px;padding:13px 24px;margin-top:18px;cursor:pointer}.item{border:1px solid #ddd;border-radius:10px;padding:16px;margin:14px 0}img.thumb{width:140px;height:90px;object-fit:cover;border-radius:8px}.ok{color:green;display:none}</style></head><body>
+<header><b>ASKED — Painel</b><a href="index.html" style="color:#fff">Ver site</a></header><main id="app" style="display:none">
+<section><h2>Textos e imagens principais</h2><div id="textos"></div>
+<label>Imagem principal (hero) — ficheiro</label><input type="file" accept="image/*" id="heroFile">
+<label>Preço da consulta (MT)</label><input type="number" id="consulta">
+<label>WhatsApp</label><input id="whatsapp"><button id="saveMain">Guardar</button><p class="ok" id="okMain">Guardado.</p></section>
+<section><h2>Áreas de foco</h2><div id="foco"></div></section>
+<section><h2>Projetos</h2><div id="projetos"></div><button id="novoProjeto">+ Novo projeto</button></section>
+<section><h2>Novidades (fotos)</h2><div id="novidades"></div><label>Adicionar foto — ficheiro</label><input type="file" accept="image/*" id="novaFoto"></section>
+<section><h2>Pedidos</h2><div id="pedidos"></div></section>
+<section><h2>Clientes</h2><div id="clientes"></div></section>
+<section><h2>Chat</h2><div id="chat"></div><label>Responder</label><input id="resposta"><button id="sendChat">Enviar resposta</button></section>
+</main>
+<script>
+let pass=localStorage.getItem("asked_admin_pass");
+if(!pass){pass=prompt("Defina a palavra-passe do painel:");if(pass)localStorage.setItem("asked_admin_pass",pass)}
+else if(prompt("Palavra-passe do painel:")!==pass){document.body.innerHTML="<p style='padding:40px'>Palavra-passe errada. Recarregue a página.</p>";throw new Error("auth")}
+app.style.display="block";
+const DEF_KEYS={logo:"Logo",heroTitulo:"Título principal",processoTitulo:"Título do processo",processoSub:"Subtítulo do processo",processoTexto:"Texto do processo",sobreTexto:"Texto sobre",contactos:"Contactos (HTML)",escritorio1:"Escritório principal",escritorio2:"Escritório Beira"};
+let S;try{S=JSON.parse(localStorage.getItem("asked_site"))}catch(e){}
+if(!S){alert("Abra primeiro o site uma vez para carregar o conteúdo.");location.href="index.html"}
+const save=()=>localStorage.setItem("asked_site",JSON.stringify(S));
+const fileToData=(f,cb)=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)};
+Object.entries(DEF_KEYS).forEach(([k,label])=>{const l=document.createElement("label");l.textContent=label;
+const t=document.createElement("textarea");t.id="tx_"+k;t.rows=k.includes("Texto")||k==="contactos"?4:1;t.value=S.textos[k]||"";textos.append(l,t)});
+consulta.value=S.consulta;whatsapp.value=S.whatsapp;
+heroFile.onchange=e=>fileToData(e.target.files[0],d=>{S.imagens.hero=d;save();okMain.style.display="block"});
+saveMain.onclick=()=>{Object.keys(DEF_KEYS).forEach(k=>S.textos[k]=document.getElementById("tx_"+k).value);
+S.consulta=Number(consulta.value);S.whatsapp=whatsapp.value;save();okMain.style.display="block"};
+function renderFoco(){foco.innerHTML="";S.foco.forEach((f,i)=>{const d=document.createElement("div");d.className="item";
+d.innerHTML=`<img class="thumb" src="${f.img}"><label>Título</label><input value="${f.t}"><label>Frase</label><input value="${f.s}"><label>Foto — ficheiro</label><input type="file" accept="image/*"><button>Guardar área</button>`;
+const [t,s,file]=d.querySelectorAll("input");file.onchange=e=>fileToData(e.target.files[0],x=>{f.img=x;save();renderFoco()});
+d.querySelector("button").onclick=()=>{f.t=t.value;f.s=s.value;save();alert("Guardado.")};foco.appendChild(d)})}
+renderFoco();
+function renderProjetos(){projetos.innerHTML="";S.projetos.forEach((p,i)=>{const d=document.createElement("div");d.className="item";
+d.innerHTML=`<img class="thumb" src="${p.img}"><label>Título</label><input value="${p.t}"><label>Categoria</label><input value="${p.cat}"><label>Local</label><input value="${p.local}"><label>Valor</label><input value="${p.valor}"><label>Descrição</label><textarea rows="3">${p.d||""}</textarea><label>Foto — ficheiro</label><input type="file" accept="image/*"><button>Guardar</button> <button>Apagar</button>`;
+const ins=d.querySelectorAll("input"),ta=d.querySelector("textarea"),[bSave,bDel]=d.querySelectorAll("button");
+ins[4].onchange=e=>fileToData(e.target.files[0],x=>{p.img=x;save();renderProjetos()});
+bSave.onclick=()=>{p.t=ins[0].value;p.cat=ins[1].value;p.local=ins[2].value;p.valor=ins[3].value;p.d=ta.value;save();alert("Guardado.")};
+bDel.onclick=()=>{if(confirm("Apagar este projeto?")){S.projetos.splice(i,1);save();renderProjetos()}};projetos.appendChild(d)})}
+renderProjetos();
+novoProjeto.onclick=()=>{S.projetos.unshift({t:"Novo projeto",cat:"Habitação",local:"Local",valor:"0 MT",img:S.foco[0].img,d:""});save();renderProjetos()};
+function renderNov(){novidades.innerHTML="";S.novidades.forEach((src,i)=>{const d=document.createElement("div");d.className="item";
+d.innerHTML=`<img class="thumb" src="${src}"> <button>Apagar</button>`;d.querySelector("button").onclick=()=>{S.novidades.splice(i,1);save();renderNov()};novidades.appendChild(d)})}
+renderNov();novaFoto.onchange=e=>fileToData(e.target.files[0],d=>{S.novidades.unshift(d);save();renderNov()});
+const pedidosArr=JSON.parse(localStorage.getItem("asked_pedidos")||"[]");
+pedidos.innerHTML=pedidosArr.length?pedidosArr.map((p,i)=>`<div class="item"><b>${p.tipo}</b> — ${p.nome} (${p.telefone})<br>${p.mensagem||""}<br><small>${p.data}</small><label>Estado</label><select data-i="${i}">${["Novo","Em curso","Respondido","Concluído"].map(s=>`<option ${s===p.estado?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):"<p>Sem pedidos ainda.</p>";
+pedidos.querySelectorAll("select").forEach(sel=>sel.onchange=()=>{pedidosArr[sel.dataset.i].estado=sel.value;localStorage.setItem("asked_pedidos",JSON.stringify(pedidosArr))});
+const clientesArr=JSON.parse(localStorage.getItem("asked_clientes")||"[]");
+clientes.innerHTML=clientesArr.length?clientesArr.map(c=>`<div class="item"><b>${c.nome}</b> — ${c.telefone}</div>`).join(""):"<p>Sem clientes ainda.</p>";
+function renderChat(){const m=JSON.parse(localStorage.getItem("asked_chat")||"[]");
+chat.innerHTML=m.length?m.map(x=>`<div class="item"><b>${x.de==="cliente"?"Cliente":"Loja"}:</b> ${x.texto}</div>`).join(""):"<p>Sem mensagens.</p>"}
+renderChat();sendChat.onclick=()=>{if(!resposta.value)return;const m=JSON.parse(localStorage.getItem("asked_chat")||"[]");
+m.push({de:"loja",texto:resposta.value});localStorage.setItem("asked_chat",JSON.stringify(m));resposta.value="";renderChat()};
+</script></body></html>
