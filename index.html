@@ -129,3 +129,4 @@ renderChat();
 chatForm.onsubmit=e=>{e.preventDefault();const msgsChat=JSON.parse(localStorage.getItem("asked_chat")||"[]");
 msgsChat.push({de:"cliente",texto:chatInput.value});localStorage.setItem("asked_chat",JSON.stringify(msgsChat));chatInput.value="";renderChat()};
 </script></body></html>
+<script src="supabase.js"></script>
