@@ -9,3 +9,6 @@ input,textarea,select{background:#f3f7f4!important;color:#16211b!important;borde
 button,.btn,a.btn{border:0!important;border-radius:999px!important}
 p,li,small{line-height:1.65}
 h1{text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 28px rgba(255,255,255,.95)!important;color:#0d3b2a!important}
+.top{mix-blend-mode:normal!important;background:#fff!important;color:#0d3b2a!important}
+.top a,.top button{color:#0d3b2a!important}
+footer,.contacto{background:#fff!important;color:#16211b!important}
